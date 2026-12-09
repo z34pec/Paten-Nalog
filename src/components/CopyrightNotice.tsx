@@ -40,7 +40,7 @@ export function CopyrightFooter({ compact = false }: { compact?: boolean }) {
           className={
             compact
               ? 'flex flex-col items-center gap-1.5 text-xs text-slate-500'
-              : 'max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600'
+              : 'max-w-[1520px] mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600'
           }
         >
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">

@@ -97,7 +97,7 @@ export function ComboboxInput({
       {open && filtered.length > 0 && (
         <ul
           role="listbox"
-          className="absolute z-30 mt-1.5 max-h-52 w-full overflow-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+          className="absolute left-0 z-30 mt-1.5 max-h-60 min-w-full w-max max-w-[min(90vw,420px)] overflow-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
         >
           {filtered.map((opt) => (
             <li key={opt.value}>
@@ -107,11 +107,15 @@ export function ComboboxInput({
                   onChange(opt.value);
                   setOpen(false);
                 }}
-                className="flex w-full items-center justify-between gap-3 px-3.5 py-2 text-left text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
+                className="flex w-full items-center justify-between gap-4 px-3.5 py-2 text-left text-sm text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
               >
-                <span className="font-medium truncate">{opt.value}</span>
+                <span className={`font-medium whitespace-nowrap ${uppercase ? 'font-mono tabular-nums' : ''}`}>
+                  {opt.value}
+                </span>
                 {opt.secondary && (
-                  <span className="text-xs text-slate-500 tabular-nums shrink-0">{opt.secondary}</span>
+                  <span className="text-xs text-slate-500 tabular-nums truncate max-w-[200px]">
+                    {opt.secondary}
+                  </span>
                 )}
               </button>
             </li>

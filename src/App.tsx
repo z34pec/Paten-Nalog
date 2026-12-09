@@ -319,7 +319,7 @@ export default function App() {
       <div className="min-h-screen bg-[#F6F7F9] text-slate-900 flex flex-col no-print">
         {/* Top Bar Contract: 3 zones separated by gap-8 */}
         <header className="bg-white border-b border-slate-200 sticky top-0 z-20">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+          <div className="max-w-[1520px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
             {/* Zone 1: Single-line brand wordmark */}
             <button
               type="button"
@@ -402,18 +402,18 @@ export default function App() {
         </header>
 
         {/* Main Viewport */}
-        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-6 sm:py-8">
+        <main className="flex-1 w-full max-w-[1520px] mx-auto px-4 sm:px-8 py-6 sm:py-8">
           {activeView === 'builder' && (
             <div className="flex flex-col lg:flex-row items-start gap-8">
               {/* Left Column: Travel Order Form */}
-              <section className="w-full lg:w-[440px] shrink-0 bg-white border border-slate-200 rounded-xl p-6">
+              <section className="w-full lg:w-[540px] xl:w-[600px] shrink-0 bg-white border border-slate-200 rounded-xl p-6 sm:p-7">
                 <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
                   <div>
                     <h1 className="text-lg font-bold text-slate-900 tracking-tight">
                       Податоци за патен налог
                     </h1>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-1">
-                      <span className="truncate max-w-[220px]">{data.settings.company_name}</span>
+                      <span className="truncate max-w-[340px]">{data.settings.company_name}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono tabular-nums text-slate-700">
                         {activeDocumentData.order_number}
@@ -475,6 +475,7 @@ export default function App() {
                       onChange={(val) => updateDraftField('vehicle_plate', val)}
                       options={vehicleOptions}
                       placeholder="SK-4821-AB"
+                      hint={vehicleOptions.length > 0 ? `${vehicleOptions.length} зачувани` : undefined}
                     />
                   </div>
 
